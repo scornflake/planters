@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modular herb planter</title>
+<style>:root { color-scheme: light dark; --fg: #222; --bg: #fff; --line: #ddd;
+        --code: #f3f3f0; --link: #0b5cad; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #ddd; --bg: #1b1b1b; --line: #3a3a3a; --code: #272727; --link: #7cb7f2; }
+}
+body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+       sans-serif; color: var(--fg); background: var(--bg); max-width: 60em;
+       margin: 2em auto; padding: 0 1.2em; }
+h1, h2, h3 { line-height: 1.25; margin: 1.6em 0 0.5em; }
+h1 { font-size: 2em; margin-top: 0.4em; }
+h2 { font-size: 1.5em; border-bottom: 1px solid var(--line); padding-bottom: 0.2em; }
+h3 { font-size: 1.2em; }
+p, ul, ol, pre, .scroll { margin: 0 0 1em; }
+.scroll { overflow-x: auto; }
+li { margin: 0.2em 0; }
+a { color: var(--link); }
+code, pre { font: 0.9em/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            background: var(--code); border-radius: 4px; }
+code { padding: 0.1em 0.3em; }
+pre { padding: 0.8em 1em; overflow-x: auto; }
+pre code { padding: 0; background: none; font-size: 1em; }
+table { border-collapse: collapse; width: 100%; font-size: 0.95em; }
+th, td { text-align: left; padding: 0.35em 0.6em; border-bottom: 1px solid var(--line);
+         vertical-align: top; }
+th { border-bottom-width: 2px; }
+img { max-width: 100%; height: auto; }
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20em), 1fr));
+           gap: 0.8em; }
+.figures img { width: 100%; max-height: 28em; object-fit: contain; border-radius: 4px; }</style>
+</head>
+<body>
+<!-- Generated from README.md by md2html.py. Edit the Markdown, not this file. -->
+<h1 id="modular-herb-planter">Modular herb planter</h1>
+
+<p>Herb planters on a 120 mm grid for a Prusa MK4S (250 × 210 mm bed), modelled in OpenSCAD. Two families: square boxes that key together, and pods that stand on linking coasters.</p>
+
+<p class="figures">
+<img src="preview/demo.png" alt="boxes">
+<img src="preview/pods_base3.png" alt="pods">
+</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Design</th><th>Files</th><th>In short</th></tr></thead>
+<tbody>
+<tr><td><a href="#boxes">Boxes</a></td><td><code>stl/</code></td><td>square boxes, 150 or 200 mm tall, with a false floor over a water reservoir</td></tr>
+<tr><td><a href="#trim">Trim</a></td><td><code>stl/v1/</code>, <code>stl/v2/</code></td><td>keys that join boxes, covers for empty slots, optional rims</td></tr>
+<tr><td><a href="#float-gauge">Float gauge</a></td><td><code>stl/float*.stl</code></td><td>shows the water level of a chute box at the rim</td></tr>
+<tr><td><a href="#pods">Pods</a></td><td><code>stl/pods/</code>, <code>stl/pods_130/</code></td><td>six organic shapes on square or hexagonal coasters, 104 or 130 mm across</td></tr>
+</tbody>
+</table></div>
+
+<p>The float gauge and pods have not been printed yet. Weights are mesh volume at 1.27 g/cm3 (PETG), not slicer figures.</p>
+
+<pre><code>planter.scad    boxes, inserts, trim, float gauge
+pods.scad       pods, inserts, fill tube, coasters
+concepts.scad   sketch sheet of candidate pod shapes, not for printing
+build.sh        regenerates every STL, preview image and README.html
+md2html.py      renders this file as README.html, Python only
+stl/            boxes, inserts, float gauge, fit test
+stl/v1/         trim, version 1
+stl/v2/         trim, version 2
+stl/pods/       pods, inserts, fill tube, coasters, coaster keys
+stl/pods_130/   the same pods at 130 mm, with square coasters
+preview/        images used on this page</code></pre>
+
+<h2 id="boxes">Boxes</h2>
+
+<p>150 mm high, for one or two plants, or a 200 mm single for deep-rooted herbs such as coriander. A drop-in false floor holds the soil 10 mm above the bottom with water underneath. A single holds about 1.6 L of soil and 125 ml of water, a double 260 ml, a tall single 2.2 L.</p>
+
+<p class="figures">
+<img src="preview/section.png" alt="section">
+<img src="preview/section_plain.png" alt="plain box">
+</p>
+
+<div class="scroll"><table>
+<thead><tr><th>File</th><th>What it is</th><th>Size (mm)</th><th>PETG</th></tr></thead>
+<tbody>
+<tr><td><code>stl/box_single_chute.stl</code></td><td>one plant, fill chute</td><td>119.7 x 119.7 x 150</td><td>241 g</td></tr>
+<tr><td><code>stl/box_double_chute.stl</code></td><td>two plants, fill chute, shared soil</td><td>239.7 x 119.7 x 150</td><td>376 g</td></tr>
+<tr><td><code>stl/box_single_chute_tall.stl</code></td><td>one plant, fill chute, 200 mm tall</td><td>119.7 x 119.7 x 200</td><td>306 g</td></tr>
+<tr><td><code>stl/insert_single_wick.stl</code></td><td>false floor with wick foot</td><td>114.9 x 114.9 x 12</td><td>32 g</td></tr>
+<tr><td><code>stl/insert_double_wick.stl</code></td><td>same, two feet</td><td>234.9 x 114.9 x 12</td><td>65 g</td></tr>
+<tr><td><code>stl/box_single_plain.stl</code></td><td>one plant, no chute</td><td>119.7 x 119.7 x 150</td><td>228 g</td></tr>
+<tr><td><code>stl/box_double_plain.stl</code></td><td>two plants, no chute</td><td>239.7 x 119.7 x 150</td><td>363 g</td></tr>
+<tr><td><code>stl/box_single_plain_tall.stl</code></td><td>one plant, no chute, 200 mm tall</td><td>119.7 x 119.7 x 200</td><td>288 g</td></tr>
+<tr><td><code>stl/insert_single_drain.stl</code></td><td>false floor, drainage only</td><td>114.9 x 114.9 x 12</td><td>37 g</td></tr>
+<tr><td><code>stl/insert_double_drain.stl</code></td><td>same, double</td><td>234.9 x 114.9 x 12</td><td>74 g</td></tr>
+<tr><td><code>stl/fit_test.stl</code></td><td>slot test piece</td><td>36 x 14 x 34</td><td>4 g</td></tr>
+</tbody>
+</table></div>
+
+<p>Boxes and inserts come as two matched sets that do not mix:</p>
+
+<ul>
+<li><strong>Chute box + wick insert</strong> (basil, coriander): water down the corner chute. A soil-filled foot stands in the water and wicks it up.</li>
+<li><strong>Plain box + drain insert</strong> (thyme): water from the top; the gap underneath catches run-off.</li>
+</ul>
+
+<p>Both sets key together. Other combinations: set <code>chute</code> and <code>wick</code> in <code>planter.scad</code>.</p>
+
+<p><strong>Use.</strong> Drop the insert in feet down, a wick insert with its cut corner round the chute. Fill with potting mix, pressing some into the foot. Water down the chute until water rises in it, or lightly from the top for a plain box. Push boxes together and drop a key into each pair of facing slots.</p>
+
+<p><strong>Printing.</strong> Print <code>fit_test.stl</code> twice plus one key first; if the key is tight between the two, raise <code>key_clear</code> (0.2) and re-export the key. The double is 239.7 mm long: place it along X, centred, no brim. Fill a finished box with water and leave it on paper for an hour before planting.</p>
+
+<p><strong>Tall box.</strong> The 200 mm single takes the same inserts and rims as a 150 mm box and joins to either height. Slots on every box stop 120 mm up, so a tall box's slots are 80 mm long and a standard box's 30 mm slots line up with the bottom of them. A step key joins a tall box to a standard one, a tall key joins two tall boxes, and a tall cover fills an empty tall slot (<code>key_step</code>, <code>key_tall</code> and <code>plug_tall*</code> in the trim folders). The float gauge takes <code>float_stem_tall.stl</code>.</p>
+
+<p class="figures">
+<img src="preview/demo_tall.png" alt="tall box">
+<img src="preview/tall_closeup.png" alt="step key">
+</p>
+
+<h2 id="trim">Trim</h2>
+
+<p>Touching boxes take one key per shared grid cell. A cover fills any slot without a neighbour. An optional rim hides the tabs. Two versions fit the same boxes; do not mix them on one joint.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Folder</th><th>Rim</th><th>Keys and covers</th></tr></thead>
+<tbody>
+<tr><td><code>stl/v1/</code></td><td>optional, clips inside the box with spring tabs</td><td>drop in loose; tabs sit on the wall top</td></tr>
+<tr><td><code>stl/v2/</code></td><td>pinned on by the keys and covers</td><td>pass through the rim; heads sit in pockets in its top</td></tr>
+</tbody>
+</table></div>
+
+<p>Each folder holds <code>rim_single_chute</code>, <code>rim_single_plain</code>, <code>rim_double_chute</code>, <code>rim_double_plain</code>, <code>key</code>, <code>plug_blank</code>, <code>plug_basil</code>, <code>plug_coriander</code> and <code>plug_thyme</code>, plus <code>key_tall</code>, <code>key_step</code>, <code>plug_tall</code> and <code>plug_tall_coriander</code> for the tall box. Rims are 9 to 17 g, keys and covers 1 to 4 g. Version 2 keys and covers are 1.7 mm longer than version 1.</p>
+
+<p class="figures">
+<img src="preview/plugs.png" alt="covers">
+<img src="preview/rim_closeup.png" alt="version 1 rim">
+<img src="preview/v2_closeup.png" alt="version 2 rim">
+</p>
+
+<ul>
+<li>Covers print on their backs, lettering up; a colour change at 2.0 mm gives contrasting letters. Other names: <code>openscad -D &#x27;part=&quot;plug&quot;&#x27; -D &#x27;label=&quot;MINT&quot;&#x27; -o stl/v1/plug_mint.stl planter.scad</code> (<code>part=&quot;plug2&quot;</code> for version 2).</li>
+<li>Match the rim to the box: chute rims have a band over the chute wall.</li>
+<li>Version 1: fit keys and covers, then press the rim down until its tabs click into the groove 9 mm below the wall top. Prints upside down. Adjust <code>tab_bump</code> (0.6) if it is too tight or too loose.</li>
+<li>Version 2: set the rim on, then push a key or cover into every slot; an empty slot leaves the rim loose. Rims print flat, keys head down. Adjust <code>key_grip</code> (0.3) in steps of 0.05, testing with two <code>fit_test.stl</code> pieces.</li>
+</ul>
+
+<h2 id="float-gauge">Float gauge</h2>
+
+<p>Not yet printed. A float in the fill chute with a stem that reaches the rim.</p>
+
+<p class="figures">
+<img src="preview/float.png" alt="float gauge">
+<img src="preview/float_closeup.png" alt="float in the chute">
+</p>
+
+<ul>
+<li><code>stl/float.stl</code> and <code>stl/float_stem.stl</code>, 1.4 g together; the tall box takes <code>float_stem_tall.stl</code>. Float prints roof down, stem flat; the stem's forked end snaps into the float. Print in a colour that stands out from the box.</li>
+<li>Drop it down the chute cup-side down with the crossbar across the corner, before fitting a rim.</li>
+<li>The tip stands 3 mm above the wall when empty and about 10 mm when full, with marks every 2 mm. Stop pouring when it stops rising.</li>
+<li>If it sticks, raise <code>float_clear</code> (1.2). If the stem is loose, raise <code>stem_grip</code> (0.15).</li>
+</ul>
+
+<h2 id="pods">Pods</h2>
+
+<p>Not yet printed. Six shapes, each as a single on one cell and a double (<code>*_wide</code>) over two, about 104 mm across and 150 mm tall; a <a href="#large-pods">130 mm set</a> is below. Pods have no joining features: each stands on a coaster, and the coasters link.</p>
+
+<p class="figures">
+<img src="preview/pods_lineup.png" alt="singles">
+<img src="preview/pods_wide.png" alt="doubles">
+</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Shape</th><th>Single: size, soil, water, PETG</th><th>Double: size, soil, water, PETG</th></tr></thead>
+<tbody>
+<tr><td><code>horn</code></td><td>104 × 103 mm, 0.67 L, 47 ml, 142 g</td><td>226 × 106 mm, 1.9 L, 172 ml, 254 g</td></tr>
+<tr><td><code>wring</code></td><td>106 × 107 mm, 0.56 L, 46 ml, 162 g</td><td>216 × 114 mm, 1.7 L, 163 ml, 306 g</td></tr>
+<tr><td><code>shell</code></td><td>102 × 103 mm, 0.61 L, 49 ml, 186 g</td><td>222 × 103 mm, 1.8 L, 175 ml, 356 g</td></tr>
+<tr><td><code>melt</code></td><td>104 × 101 mm, 0.73 L, 79 ml, 171 g</td><td>217 × 111 mm, 2.0 L, 224 ml, 299 g</td></tr>
+<tr><td><code>pebbles</code></td><td>108 × 107 mm, 0.64 L, 50 ml, 169 g</td><td>228 × 109 mm, 1.9 L, 174 ml, 316 g</td></tr>
+<tr><td><code>gourd</code></td><td>104 × 100 mm, 0.60 L, 55 ml, 164 g</td><td>218 × 105 mm, 1.7 L, 178 ml, 298 g</td></tr>
+</tbody>
+</table></div>
+
+<p>Soil is measured to 10 mm below the rim, water is what sits under the false floor.</p>
+
+<h3 id="parts-per-pod">Parts per pod</h3>
+
+<p class="figures">
+<img src="preview/pods_exploded.png" alt="exploded">
+</p>
+
+<ul>
+<li><code>&lt;shape&gt;_insert</code>: false floor 16 mm above the bottom, with a wick cup (two in a double) and a sleeve for the fill tube. Cut to pass the pod's waist. 11 to 16 g single, 33 to 43 g double.</li>
+<li><code>&lt;shape&gt;_drain</code>: the same floor without wick or tube, for thyme.</li>
+<li><code>fill_tube</code>: fits every pod, funnel 2 mm below the rim. 9 g.</li>
+</ul>
+
+<h3 id="coasters">Coasters</h3>
+
+<p class="figures">
+<img src="preview/pods_tiles.png" alt="coasters">
+</p>
+
+<ul>
+<li><code>coaster</code> is 119.7 mm square, 65 g; <code>coaster_double</code> is 239.7 × 119.7 mm, 133 g. Both 3.6 mm thick with a 2 mm spill lip and a ring per cell that the groove under the pod drops over.</li>
+<li><code>coaster_key</code>: flat bow-tie, 2 mm thick, sits in pockets under two neighbouring coasters. One per shared edge.</li>
+<li><code>_basil</code>, <code>_coriander</code> and <code>_thyme</code> versions carry the name on the front edge. Other names: <code>-D &#x27;label=&quot;MINT&quot;&#x27;</code> with <code>part=&quot;coaster&quot;</code>.</li>
+<li>The three-pot base in the top picture is one double coaster, two singles and three keys, 240 × 240 mm.</li>
+</ul>
+
+<h3 id="hexagonal-coasters">Hexagonal coasters</h3>
+
+<p class="figures">
+<img src="preview/pods_hex_base3.png" alt="hex base">
+<img src="preview/pods_hex_tiles.png" alt="hex coasters">
+</p>
+
+<p><code>coaster_hex*</code> and <code>coaster_hex_double*</code>, from <code>tile = &quot;hex&quot;</code> in <code>pods.scad</code>. Pods, inserts, tube and key are unchanged.</p>
+
+<ul>
+<li><code>coaster_hex</code>: 119.7 mm across the flats, 135 mm corner to corner, 58 g. Rows are 104 mm apart, offset half a cell; each coaster keys to up to six neighbours.</li>
+<li><code>coaster_hex_double</code>: 239.7 × 138.3 mm, 136 g. Keys on its six outer edges.</li>
+<li>No pod fits directly in front of a double's middle, so the hex three-pot base wraps the singles round one end (<code>hex3 = &quot;wrap&quot;</code>, about 360 × 240 mm) or puts one on each front corner (<code>hex3 = &quot;v&quot;</code>).</li>
+<li>Hexagons and squares do not tile together. Pick one per group.</li>
+</ul>
+
+<h3 id="large-pods">Large pods</h3>
+
+<p class="figures">
+<img src="preview/pods_130_base3.png" alt="large base">
+</p>
+
+<p><code>stl/pods_130/</code> is the same set at 130 mm (<code>pod_d = 130</code>) on a 146 mm grid. A two-cell double would be 292 mm long, so these doubles are 1.7 cells (<code>double_w = 1.7</code>) and the double coaster 247.9 mm, the longest that fits the bed. Its key pockets stay on the grid, so it still links to two singles in a row, and the three-pot base is 292 × 292 mm.</p>
+
+<div class="scroll"><table>
+<thead><tr><th>Shape</th><th>Single: size, soil, water, PETG</th><th>Double: size, soil, water, PETG</th></tr></thead>
+<tbody>
+<tr><td><code>horn</code></td><td>130 × 129 mm, 1.09 L, 88 ml, 186 g</td><td>235 × 133 mm, 2.4 L, 223 ml, 296 g</td></tr>
+<tr><td><code>wring</code></td><td>133 × 134 mm, 0.90 L, 83 ml, 224 g</td><td>222 × 143 mm, 2.1 L, 208 ml, 369 g</td></tr>
+<tr><td><code>shell</code></td><td>127 × 129 mm, 0.98 L, 90 ml, 271 g</td><td>229 × 129 mm, 2.2 L, 225 ml, 449 g</td></tr>
+<tr><td><code>melt</code></td><td>130 × 126 mm, 1.18 L, 138 ml, 230 g</td><td>224 × 136 mm, 2.5 L, 289 ml, 355 g</td></tr>
+<tr><td><code>pebbles</code></td><td>134 × 134 mm, 1.03 L, 87 ml, 237 g</td><td>237 × 137 mm, 2.3 L, 218 ml, 390 g</td></tr>
+<tr><td><code>gourd</code></td><td>130 × 125 mm, 0.97 L, 92 ml, 225 g</td><td>225 × 130 mm, 2.1 L, 216 ml, 358 g</td></tr>
+</tbody>
+</table></div>
+
+<ul>
+<li>Inserts and drains are 15 to 24 g single, 38 to 52 g double. The fill tube and coaster key are the standard ones in <code>stl/pods/</code>.</li>
+<li><code>coaster</code> is 145.7 mm square, 98 g; <code>coaster_double</code> 247.9 × 145.7 mm, 168 g, with the same labelled versions.</li>
+<li>Square coasters only: a hexagonal double shortened to 1.7 cells has no key pockets left, since they are placed for a two-cell outline.</li>
+</ul>
+
+<h3 id="printing-the-pods">Printing the pods</h3>
+
+<ul>
+<li>Pods print upright, inserts plate down, tube funnel down, no supports.</li>
+<li>Doubles are up to 228 mm long and the double coaster 239.7 mm: along X, centred, no brim. The large set reaches 237 and 247.9 mm, 1 mm short of the bed each side: skirt off as well.</li>
+<li>Clearances are 0.4 mm at the false floor, 0.35 at the coaster ring, 0.25 at the tube sleeve and 0.2 at the keys. Nothing has been sliced yet, so expect to tune them.</li>
+<li>Both <code>shell</code> pods have a small patch of rough mesh inside the rim.</li>
+<li>A pod holds about 50 ml of water against 125 ml for a box. Raise <code>res</code> in <code>pods.scad</code> for more.</li>
+</ul>
+
+<h2 id="printing">Printing</h2>
+
+<p>PETG for parts that stay wet; PLA softens in a sunny window. Arachne perimeters, no supports, everything in the orientation exported.</p>
+
+<p>Print the boxes with a 0.6 mm nozzle at 0.3 mm layers. Nothing on a box is finer than the 6 mm slot and the 0.8 mm chamfer, the 2 mm wall comes out as three to four perimeters, and the time roughly halves against 0.4 mm and 0.2 mm with no loss of strength. Everything else (inserts, trim, float gauge, pods) is 0.4 mm nozzle, 0.2 mm layers.</p>
+
+<h2 id="changing-the-design">Changing the design</h2>
+
+<p>Parameters are at the top of <code>planter.scad</code> and <code>pods.scad</code>: grid pitch, height, reservoir depth (<code>reservoir_h</code> for boxes, <code>res</code> for pods), wall, clearances. In <code>pods.scad</code>, <code>pod_d</code> sets the pod width and <code>double_w</code> the length of a double in cells; the doubles, coasters and their grid follow. A double coaster comes out <code>double_w × (pod_d + 16) − 0.3</code> mm long, so on the 250 mm bed two-cell doubles stop at <code>pod_d = 109</code>, and the 130 mm set uses 1.7. Each pod shape is one function <code>Rn(f, a, z)</code>, drawn for a 104 mm pod; <code>pod_id</code> 0 to 5 are the singles, 6 to 11 the doubles. Run <code>./build.sh</code> to regenerate all STLs and previews. Other box heights from 150 mm up work like the tall box: export the box, its keys, covers and float stem with the same <code>-D height=</code>.</p>
+
+<p>The 2 mm box wall is more than the soil needs, but thinning it saves little: <code>wall = 1.6</code> takes 12% off a box, <code>1.2</code> takes 25% off and leaves only 0.8 mm behind the rim groove. Stay at 1.6 or above, and re-export boxes, inserts and rims together, since all three are sized from it.</p>
+</body>
+</html>
